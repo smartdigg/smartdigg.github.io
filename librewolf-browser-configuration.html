@@ -105,6 +105,8 @@
                                     <a class="tag is-link is-light" href='tag_%E9%9A%90%E7%A7%81.html'>#隐私</a>
                                   
                                     <a class="tag is-link is-light" href='tag_Browser.html'>#Browser</a>
+                                  
+                                    <a class="tag is-link is-light" href='tag_Firefox.html'>#Firefox</a>
                                      
 
                                 </p>
@@ -158,9 +160,27 @@ defaultPref(&quot;webgl.disabled&quot;, true);
 </code></pre>
 <p>一些实用的设置：<br />
 <code>about:config</code></p>
-<pre class="line-numbers"><code class="language-plain_text">browser.search.openintab, true
-browser.urlbar.openintab false
+<pre class="line-numbers"><code class="language-plain_text"># Search open in a new tab
+browser.search.openintab = true
+browser.urlbar.openintab = false
+
+# Disable hourglass on tab
 ui.prefersReducedMotion=0
+
+# Cookie isolation
+privacy.firstparty.isolate = true        
+    
+# Disable geolocation
+geo.enabled = false          
+                
+# Disables fingerprintable graphics API
+webgl.disabled = true          
+             
+# Disable WebRTC
+media.peerconnection.enabled = false
+
+# Disable HTTPS trim
+browser.urlbar.trimURLs = false
 </code></pre>
 <h2><a id="librewolf%E6%B5%8F%E8%A7%88%E5%99%A8%E7%AE%A1%E7%90%86" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>LibreWolf 浏览器管理</h2>
 <h3><a id="%E5%AE%89%E8%A3%85%E6%89%A9%E5%B1%95" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>安装扩展</h3>
@@ -186,6 +206,7 @@ ui.prefersReducedMotion=0
 <h2><a id="%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>参考资料</h2>
 <ul>
 <li>Privacy-settings <a href="https://github.com/StellarSand/privacy-settings">https://github.com/StellarSand/privacy-settings</a></li>
+<li>Webbrowsers hiding HTTPS is bad <a href="https://kcode.de/blog/2025/2025-06-29_browser-hiding-https-is-bad/">https://kcode.de/blog/2025/2025-06-29_browser-hiding-https-is-bad</a></li>
 <li>LibreWolf浏览器官网 <a href="https://librewolf.net/">https://librewolf.net</a></li>
 <li>干净简洁的浏览器，LibreWolf软件体验  <a href="https://post.smzdm.com/p/ag5d8e9w/">https://post.smzdm.com/p/ag5d8e9w</a></li>
 <li>纠结了很久 Chrome 和 Arc，最终选择了 Librewolf <a href="https://sspai.com/post/85096">https://sspai.com/post/85096</a></li>

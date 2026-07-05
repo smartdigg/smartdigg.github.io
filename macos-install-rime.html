@@ -120,6 +120,7 @@
 <ul>
 <li><a href="#%E4%BF%AE%E6%94%B9%E8%BE%93%E5%85%A5%E6%96%B9%E6%A1%88">修改输入方案</a></li>
 <li><a href="#%E7%9A%AE%E8%82%A4%E9%85%8D%E7%BD%AE">皮肤配置</a></li>
+<li><a href="#%E9%85%8D%E7%BD%AE%E4%B8%87%E8%B1%A1%E5%A4%A7%E6%A8%A1%E5%9E%8B">配置万象大模型</a></li>
 <li><a href="#%E8%AF%8D%E5%85%B8">词典</a></li>
 <li><a href="#%E5%90%8C%E6%AD%A5%E9%85%8D%E7%BD%AE%E5%92%8C%E8%AF%8D%E5%BA%93">同步配置和词库</a></li>
 </ul>
@@ -155,6 +156,23 @@
 <li><code>color_scheme</code>以及<code>color_scheme_dark</code>分别对应亮色与暗色主题。</li>
 <li><code>candidate_list_layout</code>可设置候选项排列方向。</li>
 </ul>
+<h3><a id="%E9%85%8D%E7%BD%AE%E4%B8%87%E8%B1%A1%E5%A4%A7%E6%A8%A1%E5%9E%8B" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>配置万象大模型</h3>
+<p>下载<a href="https://cnb.cool/amzxyz/rime-wanxiang/-/releases/download/model/wanxiang-lts-zh-hans.gram">万象大模型</a> <code>wanxiang-lts-zh-hans.gram</code>。将 <code>wanxiang-lts-zh-hans.gram</code>文件复制到文件夹<code>~/Library/Rime</code>。</p>
+<p>编辑<code>defalut.custom.yaml</code>文件：</p>
+<pre class="line-numbers"><code class="language-plain_text">patch:  
+  grammar:
+      language: wanxiang-lts-zh-hans
+      collocation_max_length: 8         #命中的最长词组
+      collocation_min_length: 3       #命中的最短词组，搭配词频健全的词库时候应当最小值设为3避开2字高频词
+      collocation_penalty: -10           #默认-12 对常见搭配词组施加的惩罚值。较高的负值会降低这些搭配被选中的概率，防止过于频繁地出现某些固定搭配。
+      non_collocation_penalty: -17      #默认-12 对非搭配词组施加的惩罚值。较高的负值会降低非搭配词组被选中的概率，避免不合逻辑或不常见的词组组合。
+      weak_collocation_penalty: -24     #默认-24 对弱搭配词组施加的惩罚值。保持默认值通常是为了有效过滤掉不太常见但仍然合理的词组组合。
+      rear_penalty: -18                 #默认-18 对词组中后续词语的位置施加的惩罚值。较高的负值会降低某些词语在句子后部出现的概率，防止句子结构不自然。
+  translator/contextual_suggestions: false
+  translator/max_homophones: 5       #最大候选数，默认5
+  translator/max_homographs: 5       #最大候选数，默认5
+</code></pre>
+<p>然后重新部署即可。</p>
 <h3><a id="%E8%AF%8D%E5%85%B8" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>词典</h3>
 <p>以小鹤双拼为例，根据配置文件<code>double_pinyin_flypy.schema.yaml</code>提示，需要修改默认配置文件夹<code>~/Library/Rime</code>中<code>rime_mint.dict.yaml</code>文件，调整<code>import_tables</code>列表即可。</p>
 <h3><a id="%E5%90%8C%E6%AD%A5%E9%85%8D%E7%BD%AE%E5%92%8C%E8%AF%8D%E5%BA%93" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>同步配置和词库</h3>

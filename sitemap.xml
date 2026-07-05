@@ -2,7 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
   <loc>https://smartdigg.github.io/</loc>
-  <lastmod>2026-04-20T16:26:05+08:00</lastmod>
+  <lastmod>2026-07-06T00:34:49+08:00</lastmod>
+</url>
+
+<url>
+  <loc>https://smartdigg.github.io/macOS-configure-Rime-wanxiang-model.html</loc>
+  <lastmod>2026-01-11T11:11:11+08:00</lastmod>
+</url>
+
+<url>
+  <loc>https://smartdigg.github.io/configure-cloudflared-tunnel-on-VPS.html</loc>
+  <lastmod>2025-10-11T11:11:11+08:00</lastmod>
 </url>
 
 <url>
@@ -18,6 +28,11 @@
 <url>
   <loc>https://smartdigg.github.io/self-hosted-doh-server-by-coredns.html</loc>
   <lastmod>2025-05-11T11:11:11+08:00</lastmod>
+</url>
+
+<url>
+  <loc>https://smartdigg.github.io/macos-create-git-scheduled-push-task.html</loc>
+  <lastmod>2025-04-11T11:11:11+08:00</lastmod>
 </url>
 
 <url>

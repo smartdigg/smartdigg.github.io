@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      
+    macOS配置万象拼音及大模型 - 永久记录
+    
+    </title>
+    
+
+    
+    
+    <link href="atom.xml" rel="alternate" title="永久记录" type="application/atom+xml">
+    <link rel="stylesheet" href="asset/css/style.min.css">
+    <link rel="stylesheet" href="asset/css/doc.css">
+    <script src="asset/app.js"></script>
+</head>
+  <body>
+    <section class="hero">
+      <div class="hero-head">
+          <nav class="navbar" role="navigation" aria-label="main navigation">
+              <div class="container">
+              <div class="navbar-brand">
+                
+                <a target="_self" class="navbar-item " href="index.html">Home</a>
+                
+                <a target="_self" class="navbar-item " href="archives.html">Archives</a>
+                
+                <a target="_self" class="navbar-item " href="about.html">About</a>
+                
+
+                <a role="button" id="navbarSNSRssSwitchBtn" class="navbar-burger burger" aria-label="menu" aria-expanded="false" data-target="navbarSNSRssButtons">
+                  <span aria-hidden="true"></span>
+                  <span aria-hidden="true"></span>
+                  <span aria-hidden="true"></span>
+                </a>
+              </div>
+            
+              <div id="navbarSNSRssButtons" class="navbar-menu">
+                <div class="navbar-start">
+                  
+                </div>
+            
+                <div class="navbar-end">
+                  <div class="navbar-item">
+                    <!--buttons start-->
+                    <div class="buttons">
+                      
+                        
+                        
+                        
+                        
+                      
+                      <a href="atom.xml" target="_blank" title="RSS">
+                          <span class="icon is-large has-text-black-bis">
+                              <svg class="svg-inline--fa fa-rss fa-w-14 fa-lg" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="rss" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" data-fa-i2svg=""><path fill="currentColor" d="M128.081 415.959c0 35.369-28.672 64.041-64.041 64.041S0 451.328 0 415.959s28.672-64.041 64.041-64.041 64.04 28.673 64.04 64.041zm175.66 47.25c-8.354-154.6-132.185-278.587-286.95-286.95C7.656 175.765 0 183.105 0 192.253v48.069c0 8.415 6.49 15.472 14.887 16.018 111.832 7.284 201.473 96.702 208.772 208.772.547 8.397 7.604 14.887 16.018 14.887h48.069c9.149.001 16.489-7.655 15.995-16.79zm144.249.288C439.596 229.677 251.465 40.445 16.503 32.01 7.473 31.686 0 38.981 0 48.016v48.068c0 8.625 6.835 15.645 15.453 15.999 191.179 7.839 344.627 161.316 352.465 352.465.353 8.618 7.373 15.453 15.999 15.453h48.068c9.034-.001 16.329-7.474 16.005-16.504z"></path></svg><!-- <i class="fas fa-rss fa-lg"></i> -->
+                          </span>
+                      </a>
+                    </div>
+                    <!--buttons end-->
+
+                  </div>
+                </div>
+                </div>
+              </div>
+            </nav>
+      </div>
+
+ <div class="hero-body ct-body"></div>
+      
+    </section>
+    <section class="ct-body">
+      <div class="container">
+          <div class="columns is-variable bd-klmn-columns is-4 is-centered">
+              <div class="column is-four-fifths">
+                  <div class="post-body single-content">
+                    
+                    <h1 class="title">
+                            macOS配置万象拼音及大模型   
+                      </h1>
+                     
+                    
+                      <div class="media">
+                            
+                            <div class="media-content">
+                              <div class="content">
+                                <p>
+                                 <span class="date">2026/01/11</span>
+                                  
+                                         
+                                  
+
+                                   
+                                      
+                                  <br />
+                                  <span class="tran-tags">Tags:</span>&nbsp;
+                                  
+                                    <a class="tag is-link is-light" href='tag_macOS.html'>#macOS</a>
+                                  
+                                    <a class="tag is-link is-light" href='tag_%E8%BD%AF%E4%BB%B6.html'>#软件</a>
+                                  
+                                    <a class="tag is-link is-light" href='tag_%E9%9A%90%E7%A7%81.html'>#隐私</a>
+                                     
+
+                                </p>
+                              </div>
+                            </div>
+                         
+                    </div>
+                </div>
+                  <article class="markdown-body single-content">
+                    <div class="mweb_toc"><ul>
+<li><a href="#%E5%AE%89%E8%A3%85squirrel">安装 Squirrel</a></li>
+<li><a href="#%E4%B8%8B%E8%BD%BD%E4%B8%87%E8%B1%A1%E6%8B%BC%E9%9F%B3%E6%96%B9%E6%A1%88">下载万象拼音方案</a></li>
+<li><a href="#%E4%B8%8B%E8%BD%BD%E4%B8%87%E8%B1%A1%E5%A4%A7%E6%A8%A1%E5%9E%8B">下载万象大模型</a></li>
+<li><a href="#%E9%83%A8%E7%BD%B2%E4%B8%87%E8%B1%A1%E6%8B%BC%E9%9F%B3%E6%96%B9%E6%A1%88">部署万象拼音方案</a></li>
+<li><a href="#%E6%BF%80%E6%B4%BB%E4%B8%87%E8%B1%A1%E6%8B%BC%E9%9F%B3">激活万象拼音</a></li>
+<li><a href="#%E5%A2%9E%E5%8A%A0%E4%B8%AA%E4%BA%BA%E8%AF%8D%E5%BA%93">增加个人词库</a></li>
+<li><a href="#%E8%AE%BE%E7%BD%AE%E5%90%8C%E6%AD%A5">设置同步</a></li>
+<li><a href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99">参考资料</a></li>
+</ul>
+</div>
+<p>本文提供macOS全新配置 Rime 输入法All-in-one方案。</p>
+<h2><a id="%E5%AE%89%E8%A3%85squirrel" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>安装 Squirrel</h2>
+<p>参考前文 <a href="macos-install-rime.html">macOS 安装Rime 输入法</a>。</p>
+<h2><a id="%E4%B8%8B%E8%BD%BD%E4%B8%87%E8%B1%A1%E6%8B%BC%E9%9F%B3%E6%96%B9%E6%A1%88" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>下载万象拼音方案</h2>
+<p>通过万象拼音Github仓库<a href="https://github.com/amzxyz/rime_wanxiang/releases">https://github.com/amzxyz/rime_wanxiang/releases</a>下载万象拼音Base方案：<code>rime-wanxiang-base.zip</code>。</p>
+<h2><a id="%E4%B8%8B%E8%BD%BD%E4%B8%87%E8%B1%A1%E5%A4%A7%E6%A8%A1%E5%9E%8B" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>下载万象大模型</h2>
+<p>下载<a href="https://cnb.cool/amzxyz/rime-wanxiang/-/releases/download/model/wanxiang-lts-zh-hans.gram">万象大模型</a> <code>wanxiang-lts-zh-hans.gram</code>。</p>
+<h2><a id="%E9%83%A8%E7%BD%B2%E4%B8%87%E8%B1%A1%E6%8B%BC%E9%9F%B3%E6%96%B9%E6%A1%88" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>部署万象拼音方案</h2>
+<ol>
+<li>点击菜单栏【ㄓ】-【用户设定】，打开 Rime 默认配置文件夹<code>~/Library/Rime</code>。</li>
+<li>清空文件夹 <code>~/Library/Rime/</code>，然后将万象拼音压缩文件<code>rime-wanxiang-base.zip</code>内的所有文件解压到 <code>~/Library/Rime/</code>，同时也将 <code>wanxiang-lts-zh-hans.gram</code>复制到该文件夹（无需额外配置）。</li>
+<li>点击菜单栏【ㄓ】-【部署】，至此完成定制配置。</li>
+</ol>
+<h2><a id="%E6%BF%80%E6%B4%BB%E4%B8%87%E8%B1%A1%E6%8B%BC%E9%9F%B3" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>激活万象拼音</h2>
+<p>任意输入框，中文模式输入<code>/flypy</code> (切换小鹤双拼)，然后再去状态栏点击一次 【重新部署】。</p>
+<p>使用&quot;Control+ `&quot;可以设置全角、半角、emoji等。</p>
+<h2><a id="%E5%A2%9E%E5%8A%A0%E4%B8%AA%E4%BA%BA%E8%AF%8D%E5%BA%93" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>增加个人词库</h2>
+<p>在<code>dicts</code>文件夹下新建文件<code>mydict.dict.yaml</code>，在里面填入：</p>
+<pre class="line-numbers"><code class="language-plain_text"># encoding utf-8
+# mydict.dict.yaml
+---
+name: mydict
+version: &quot;1&quot;
+sort: by_weight
+...
+世界见闻录 shi jie jian wen lu 1516399
+</code></pre>
+<p>然后修改目录 <code>~/Library/Rime/</code>下的文件<code>wanxiang.dict.yaml</code></p>
+<pre class="line-numbers"><code class="language-plain_text"># Rime dictionary
+# encoding: utf-8
+# 
+# rime配置的部署位置：
+# ~/.local/share/fcitx5/rime 或者 ~/.config/ibus/rime  (Linux)
+# ~/Library/Rime  (Mac OS)
+# %APPDATA%\Rime  (Windows)
+# 
+#
+
+---
+name: wanxiang
+version: &quot;LTS&quot;
+sort: by_weight  #字典初始排序，可選original或by_weight
+use_preset_vocabulary: false
+import_tables:
+  - dicts/zi            #字表，包含了所有带拼音的汉字
+  - dicts/jichu         #基础词库，2-3字词汇
+  - dicts/top           #他是由基础词库2+2首选构成的词，在模型作用下其实可以直接打出来，但基础版本是调频的，如果调频乱了算是一个兜底
+  - dicts/lianxiang     #联想词库，5字以上词汇，多用于输入前半段第二候选可以出来整段
+  - dicts/cuoyin        #错音错字，支持错音和错字输入的兼容，同时供超级注释lua使用会在输入错误音节打出的时候给予提示
+  - dicts/duoyin        #兼容词库，是基础词库的扩充，收录了多场景多种读音的词组
+  - dicts/shici         #诗词
+  - dicts/diming        #地名
+  - dicts/yixue         #医学
+  - dicts/huaxue        #化学
+  - dicts/yaopin        #药品
+  - dicts/mingren       #名人
+  - dicts/yiren         #艺人
+  - dicts/wuzhong       #物种多样性
+  - dicts/renming       #高频人名
+  - dicts/mydict      #自定义词库
+...
+</code></pre>
+<p>最后重新部署一次即可。</p>
+<h2><a id="%E8%AE%BE%E7%BD%AE%E5%90%8C%E6%AD%A5" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>设置同步</h2>
+<p>在 Rime 默认配置文件夹<code>~/Library/Rime</code>中<code>installation.yaml</code>文件中追加：</p>
+<pre class="line-numbers"><code class="language-plain_text">sync_dic: &quot;/path/to/rsync&quot;
+installation_id: &quot;your_custom_id&quot;
+</code></pre>
+<h2><a id="%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>参考资料</h2>
+<ul>
+<li>2026年最强RIME输入方案：万象拼音安装配置完全指南 <a href="https://www.ypplog.cn/wanxiang-pinyin-rime-guide/">https://www.ypplog.cn/wanxiang-pinyin-rime-guide</a></li>
+<li>Squirrel (鼠须管) 部署指南 <a href="https://amzxyz.github.io/rime-wanxiang/doc/squirrel/">https://amzxyz.github.io/rime-wanxiang/doc/squirrel</a></li>
+<li>rime(小狼毫)+雾凇+皮肤+万象大模型+个人词库补充 <a href="https://www.cnblogs.com/ltlearnweb/p/19270115">https://www.cnblogs.com/ltlearnweb/p/19270115</a></li>
+<li>开源输入法小狼毫+万象拼音配置 <a href="https://www.shilim.cn/articleDetail/40">https://www.shilim.cn/articleDetail/40</a></li>
+</ul>
+
+                  </article>
+                  <div class="comments-wrap">
+                    <div class="share-comments">
+                      
+
+                      
+
+                      
+                    </div>
+                  </div><!-- end comments wrap -->
+              </div>
+            </div><!-- end columns -->
+      </div><!-- end container -->
+    </section>
+
+
+
+    <footer class="footer">
+        <div class="content has-text-centered">
+          <p>
+              Copyright &copy; 2025
+              Powered by <a target="_blank" href="https://www.mweb.im">MWeb</a>. 
+          </p>
+        </div>
+      </footer>
+
+
+
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">MathJax.Hub.Config({TeX: { equationNumbers: { autoNumber: "AMS" } }});</script>
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="asset/prism.js"></script>
+
+
+
+  
+    
+
+
+
+
+  </body>
+</html>

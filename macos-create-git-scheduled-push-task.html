@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      
+    macOS 创建 git 定时推送任务 - 永久记录
+    
+    </title>
+    
+
+    
+    
+    <link href="atom.xml" rel="alternate" title="永久记录" type="application/atom+xml">
+    <link rel="stylesheet" href="asset/css/style.min.css">
+    <link rel="stylesheet" href="asset/css/doc.css">
+    <script src="asset/app.js"></script>
+</head>
+  <body>
+    <section class="hero">
+      <div class="hero-head">
+          <nav class="navbar" role="navigation" aria-label="main navigation">
+              <div class="container">
+              <div class="navbar-brand">
+                
+                <a target="_self" class="navbar-item " href="index.html">Home</a>
+                
+                <a target="_self" class="navbar-item " href="archives.html">Archives</a>
+                
+                <a target="_self" class="navbar-item " href="about.html">About</a>
+                
+
+                <a role="button" id="navbarSNSRssSwitchBtn" class="navbar-burger burger" aria-label="menu" aria-expanded="false" data-target="navbarSNSRssButtons">
+                  <span aria-hidden="true"></span>
+                  <span aria-hidden="true"></span>
+                  <span aria-hidden="true"></span>
+                </a>
+              </div>
+            
+              <div id="navbarSNSRssButtons" class="navbar-menu">
+                <div class="navbar-start">
+                  
+                </div>
+            
+                <div class="navbar-end">
+                  <div class="navbar-item">
+                    <!--buttons start-->
+                    <div class="buttons">
+                      
+                        
+                        
+                        
+                        
+                      
+                      <a href="atom.xml" target="_blank" title="RSS">
+                          <span class="icon is-large has-text-black-bis">
+                              <svg class="svg-inline--fa fa-rss fa-w-14 fa-lg" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="rss" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" data-fa-i2svg=""><path fill="currentColor" d="M128.081 415.959c0 35.369-28.672 64.041-64.041 64.041S0 451.328 0 415.959s28.672-64.041 64.041-64.041 64.04 28.673 64.04 64.041zm175.66 47.25c-8.354-154.6-132.185-278.587-286.95-286.95C7.656 175.765 0 183.105 0 192.253v48.069c0 8.415 6.49 15.472 14.887 16.018 111.832 7.284 201.473 96.702 208.772 208.772.547 8.397 7.604 14.887 16.018 14.887h48.069c9.149.001 16.489-7.655 15.995-16.79zm144.249.288C439.596 229.677 251.465 40.445 16.503 32.01 7.473 31.686 0 38.981 0 48.016v48.068c0 8.625 6.835 15.645 15.453 15.999 191.179 7.839 344.627 161.316 352.465 352.465.353 8.618 7.373 15.453 15.999 15.453h48.068c9.034-.001 16.329-7.474 16.005-16.504z"></path></svg><!-- <i class="fas fa-rss fa-lg"></i> -->
+                          </span>
+                      </a>
+                    </div>
+                    <!--buttons end-->
+
+                  </div>
+                </div>
+                </div>
+              </div>
+            </nav>
+      </div>
+
+ <div class="hero-body ct-body"></div>
+      
+    </section>
+    <section class="ct-body">
+      <div class="container">
+          <div class="columns is-variable bd-klmn-columns is-4 is-centered">
+              <div class="column is-four-fifths">
+                  <div class="post-body single-content">
+                    
+                    <h1 class="title">
+                            macOS 创建 git 定时推送任务   
+                      </h1>
+                     
+                    
+                      <div class="media">
+                            
+                            <div class="media-content">
+                              <div class="content">
+                                <p>
+                                 <span class="date">2025/04/11</span>
+                                  
+                                         
+                                  
+
+                                   
+                                      
+                                  <br />
+                                  <span class="tran-tags">Tags:</span>&nbsp;
+                                  
+                                    <a class="tag is-link is-light" href='tag_macOS.html'>#macOS</a>
+                                     
+
+                                </p>
+                              </div>
+                            </div>
+                         
+                    </div>
+                </div>
+                  <article class="markdown-body single-content">
+                    <div class="mweb_toc"><ul>
+<li><a href="#git%E5%AE%9A%E6%97%B6%E6%8E%A8%E9%80%81%E8%84%9A%E6%9C%AC">git 定时推送脚本</a></li>
+<li><a href="#%E5%88%9B%E5%BB%BAlaunchctl%E5%AE%9A%E6%97%B6%E4%BB%BB%E5%8A%A1">创建 launchctl 定时任务</a></li>
+<li><a href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99">参考资料</a></li>
+</ul>
+</div>
+<p>任务要求：创建一个sh脚本用来执行 git 自动推送，从今天开始直到五月10号，每天每隔30分钟执行一次。</p>
+<h2><a id="git%E5%AE%9A%E6%97%B6%E6%8E%A8%E9%80%81%E8%84%9A%E6%9C%AC" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>git 定时推送脚本</h2>
+<p>创建脚本 <code>git-auto-commit.sh</code>，并放在合适的文件夹（<strong>但不要放在 Desktop 或 Documents 下</strong>），用你的用户名替换<code>yourusername</code>：</p>
+<pre class="line-numbers"><code class="language-plain_text">#!/bin/zsh
+
+today=$(date +%Y-%m-%d)
+end_date=&quot;2025-05-10&quot;
+
+if [[ &quot;$today&quot; &gt; &quot;$end_date&quot; ]]; then
+  exit 0
+fi
+
+REPO=&quot;/Users/yourusername/myrepo2025&quot;
+cd &quot;$REPO&quot; || exit 1
+
+# 只在仓库内容有变更时提交
+if [[ -n &quot;$(git status --porcelain)&quot; ]]; then
+  git add .
+  git commit -m &quot;auto-commit: $(date '+%Y-%m-%d %H:%M:%S')&quot;
+  git push origin main
+fi
+</code></pre>
+<p>进入脚本所在文件夹，测试脚本：</p>
+<pre class="line-numbers"><code class="language-plain_text">chmod +x git-auto-commit.sh
+./git-auto-commit.sh
+</code></pre>
+<h2><a id="%E5%88%9B%E5%BB%BAlaunchctl%E5%AE%9A%E6%97%B6%E4%BB%BB%E5%8A%A1" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>创建 launchctl 定时任务</h2>
+<p>创建一个 LaunchAgent plist：</p>
+<pre class="line-numbers"><code class="language-plain_text">cd ~/Library/LaunchAgents/
+</code></pre>
+<p>创建一个需要执行的 plist 文件，用你的用户名替代<code>yourusername</code>：</p>
+<pre class="line-numbers"><code class="language-plain_text">vim com.yourusername.gitautopush.plist
+</code></pre>
+<p>内容如下：</p>
+<pre class="line-numbers"><code class="language-plain_text">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!DOCTYPE plist PUBLIC &quot;-//Apple//DTD PLIST 1.0//EN&quot; &quot;http://www.apple.com/DTDs/PropertyList-1.0.dtd&quot;&gt;
+&lt;plist version=&quot;1.0&quot;&gt;
+&lt;dict&gt;
+    &lt;key&gt;Label&lt;/key&gt;
+    &lt;string&gt;com.yourusername.gitautopush&lt;/string&gt;
+
+    &lt;key&gt;ProgramArguments&lt;/key&gt;
+    &lt;array&gt;
+        &lt;string&gt;/bin/sh&lt;/string&gt;
+        &lt;string&gt;/Users/yourusername/path-to-script/git-auto-commit.sh&lt;/string&gt;
+    &lt;/array&gt;
+
+    &lt;key&gt;StartInterval&lt;/key&gt;
+    &lt;integer&gt;1800&lt;/integer&gt;
+
+    &lt;key&gt;RunAtLoad&lt;/key&gt;
+    &lt;true/&gt;
+    
+    &lt;key&gt;StandardOutPath&lt;/key&gt;
+    &lt;string&gt;/Users/yourusername/path-to-script/run-out.log&lt;/string&gt;
+    
+    &lt;key&gt;StandardErrorPath&lt;/key&gt;
+    &lt;string&gt;/Users/yourusername/path-to-script/run-error.log&lt;/string&gt;
+&lt;/dict&gt;
+&lt;/plist&gt;
+</code></pre>
+<p>检查 plist 语法是否正确：</p>
+<pre class="line-numbers"><code class="language-plain_text">plutil -lint ~/Library/LaunchAgents/com.yourusername.gitautopush.plist
+</code></pre>
+<p>如果语法正确会提示 OK：</p>
+<pre class="line-numbers"><code class="language-plain_text">/Users/yourusername/Library/LaunchAgents/com.yourusername.gitautopush.plist: OK
+</code></pre>
+<p>加载定时任务：</p>
+<pre class="line-numbers"><code class="language-plain_text">launchctl load -w ~/Library/LaunchAgents/com.yourusername.gitautopush.plist
+</code></pre>
+<p>验证定时任务是否加载成功：</p>
+<pre class="line-numbers"><code class="language-plain_text">launchctl list | grep com.yourusername.gitautopush
+</code></pre>
+<p>加载成功时第二列数字会是 0：</p>
+<pre class="line-numbers"><code class="language-plain_text">-   0   com.yourusername.gitautopush
+</code></pre>
+<p>如果第二列数字不是 0，假设是<code>***</code>，则需要进一步检查：</p>
+<pre class="line-numbers"><code class="language-plain_text">launchctl error ***
+</code></pre>
+<p>也可使用免费软件 <a href="https://soma-zone.com/LaunchControl/">LaunchControl</a> 辅助排查。</p>
+<p>启动定时任务：</p>
+<pre class="line-numbers"><code class="language-plain_text">launchctl start ~/Library/LaunchAgents/com.yourusername.gitautopush.plist
+</code></pre>
+<p>最后去日志目录 <code>/Users/yourusername/path-to-script/</code> 检查日志。</p>
+<h2><a id="%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>参考资料</h2>
+<ul>
+<li>macOS定时任务命令launchctl <a href="https://chendoing.github.io/mac/macos/tools/2020/11/25/macos-launchctl/">https://chendoing.github.io/mac/macos/tools/2020/11/25/macos-launchctl/</a></li>
+</ul>
+
+                  </article>
+                  <div class="comments-wrap">
+                    <div class="share-comments">
+                      
+
+                      
+
+                      
+                    </div>
+                  </div><!-- end comments wrap -->
+              </div>
+            </div><!-- end columns -->
+      </div><!-- end container -->
+    </section>
+
+
+
+    <footer class="footer">
+        <div class="content has-text-centered">
+          <p>
+              Copyright &copy; 2025
+              Powered by <a target="_blank" href="https://www.mweb.im">MWeb</a>. 
+          </p>
+        </div>
+      </footer>
+
+
+
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">MathJax.Hub.Config({TeX: { equationNumbers: { autoNumber: "AMS" } }});</script>
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="asset/prism.js"></script>
+
+
+
+  
+    
+
+
+
+
+  </body>
+</html>
