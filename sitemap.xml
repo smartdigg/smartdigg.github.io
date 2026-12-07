@@ -2,12 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
   <loc>https://smartdigg.github.io/</loc>
-  <lastmod>2026-07-06T00:34:49+08:00</lastmod>
+  <lastmod>2026-12-07T01:48:03+08:00</lastmod>
+</url>
+
+<url>
+  <loc>https://smartdigg.github.io/Debian-13-configure-after-installation.html</loc>
+  <lastmod>2026-08-11T11:11:11+08:00</lastmod>
 </url>
 
 <url>
   <loc>https://smartdigg.github.io/macOS-configure-Rime-wanxiang-model.html</loc>
   <lastmod>2026-01-11T11:11:11+08:00</lastmod>
+</url>
+
+<url>
+  <loc>https://smartdigg.github.io/Docker-install-miniflux-rss.html</loc>
+  <lastmod>2025-11-11T11:11:11+08:00</lastmod>
 </url>
 
 <url>

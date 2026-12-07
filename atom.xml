@@ -4,13 +4,251 @@
   <title><![CDATA[永久记录]]></title>
   <link href="https://smartdigg.github.io/atom.xml" rel="self"/>
   <link href="https://smartdigg.github.io/"/>
-  <updated>2026-06-30T16:43:41+08:00</updated>
+  <updated>2026-12-05T02:30:10+08:00</updated>
   <id>https://smartdigg.github.io/</id>
   <author>
     <name><![CDATA[]]></name>
     
   </author>
   <generator uri="http://www.mweb.im/">MWeb</generator>
+  
+  <entry>
+    <title type="html"><![CDATA[Debian 13 安装后优化配置]]></title>
+    <link href="https://smartdigg.github.io/Debian-13-configure-after-installation.html"/>
+    <updated>2026-11-22T19:53:24+08:00</updated>
+    <id>https://smartdigg.github.io/Debian-13-configure-after-installation.html</id>
+    <content type="html"><![CDATA[
+<div class="mweb_toc"><ul>
+<li><a href="#%E6%9B%B4%E6%96%B0%E7%B3%BB%E7%BB%9F">更新系统</a></li>
+<li><a href="#%E9%85%8D%E7%BD%AEzram">配置 ZRAM</a></li>
+<li><a href="#%E6%97%B6%E9%97%B4%E5%90%8C%E6%AD%A5%E6%9C%8D%E5%8A%A1">时间同步服务</a></li>
+<li><a href="#ssh%E5%8A%A0%E5%9B%BA">SSH 加固</a></li>
+<li><a href="#%E9%85%8D%E7%BD%AE%E9%98%B2%E7%81%AB%E5%A2%99ufw">配置防火墙UFW</a></li>
+<li><a href="#%E8%87%AA%E5%8A%A8%E5%AE%89%E5%85%A8%E6%9B%B4%E6%96%B0%EF%BC%88%E5%8F%AF%E9%80%89%EF%BC%89">自动安全更新（可选）</a></li>
+<li><a href="#%E5%AE%89%E8%A3%85%E8%BD%AF%E4%BB%B6">安装软件</a>
+<ul>
+<li><a href="#%E5%AE%89%E8%A3%85%E7%BC%96%E8%AF%91%E5%B7%A5%E5%85%B7">安装编译工具</a></li>
+<li><a href="#%E5%AE%89%E8%A3%85%E5%AD%97%E4%BD%93">安装字体</a></li>
+<li><a href="#%E5%AE%89%E8%A3%85%E6%B5%81%E8%A1%8C%E4%B8%BB%E9%A2%98">安装流行主题</a></li>
+<li><a href="#%E5%AE%89%E8%A3%85librewolf%E6%B5%8F%E8%A7%88%E5%99%A8">安装 Librewolf 浏览器</a></li>
+<li><a href="#%E5%AE%89%E8%A3%85sublime-text">安装 Sublime Text</a></li>
+<li><a href="#%E4%B8%AD%E6%96%87%E8%BE%93%E5%85%A5%E6%B3%95">中文输入法</a></li>
+<li><a href="#%E5%AE%89%E8%A3%85smartdns">安装 SmartDNS</a></li>
+<li><a href="#%E5%AE%89%E8%A3%85zerotier">安装Zerotier</a></li>
+</ul>
+</li>
+<li><a href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99">参考资料</a></li>
+</ul>
+</div>
+<h3><a id="%E6%9B%B4%E6%96%B0%E7%B3%BB%E7%BB%9F" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>更新系统</h3>
+<pre class="line-numbers"><code class="language-plain_text">$ sudo apt update
+$ sudo apt upgrade -y
+</code></pre>
+<p>切换到更快的镜像源MirrorZ：</p>
+<pre class="line-numbers"><code class="language-plain_text">$ sudo apt install apt-transport-https ca-certificates
+$ sudo cp /etc/apt/sources.list /etc/apt/sources.list.backup
+$ sudo vim /etc/apt/sources.list
+</code></pre>
+<p>内容如下：</p>
+<pre class="line-numbers"><code class="language-plain_text"># 默认注释了源码镜像以提高 apt update 速度，如有需要可自行取消注释
+deb mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie main contrib non-free non-free-firmware
+deb mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie-updates main contrib non-free non-free-firmware
+deb mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie-backports main contrib non-free non-free-firmware
+
+# 安全更新软件源
+deb mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian-security?official_index=1 trixie-security main contrib non-free non-free-firmware
+</code></pre>
+<h3><a id="%E9%85%8D%E7%BD%AEzram" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>配置 ZRAM</h3>
+<p>安装 zram-tools 管理工具</p>
+<pre class="line-numbers"><code class="language-plain_text">$ sudo apt update &amp;&amp; sudo apt install -y zram-tools
+</code></pre>
+<p>编辑 ZRAM 配置</p>
+<pre class="line-numbers"><code class="language-plain_text">$ sudo vim /etc/default/zramswap
+</code></pre>
+<p>参数说明：</p>
+<pre class="line-numbers"><code class="language-plain_text"># 选择 zstd 算法，最佳平衡压缩比和速度
+ALGO=zstd
+
+# 分配 ZRAM 比例
+# 1GB RAM 建议 100%
+# 2~4GB RAM 建议 60%
+# 8GB RAM 以上建议 25%
+PERCENT=70
+
+# 优先级 100，确保系统优先使用 ZRAM
+PRIORITY=100
+</code></pre>
+<p>让 ZRAM 配置生效</p>
+<pre class="line-numbers"><code class="language-plain_text">$ sudo systemctl restart zramswap
+</code></pre>
+<p>验证状态：</p>
+<pre class="line-numbers"><code class="language-plain_text">$ sudo zramctl
+</code></pre>
+<h3><a id="%E6%97%B6%E9%97%B4%E5%90%8C%E6%AD%A5%E6%9C%8D%E5%8A%A1" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>时间同步服务</h3>
+<pre class="line-numbers"><code class="language-plain_text">#安装时间同步工具
+$ sudo apt install systemd-timesyncd
+#配置国内NTP服务器
+$ sudo nano /etc/systemd/timesyncd.conf
+#添加以下内容：
+NTP=cn.pool.ntp.org time1.aliyun.com
+#启用并启动服务
+$ sudo systemctl enable --now systemd-timesyncd
+#验证时间同步状态
+$ timedatectl status
+</code></pre>
+<h3><a id="ssh%E5%8A%A0%E5%9B%BA" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>SSH 加固</h3>
+<pre class="line-numbers"><code class="language-plain_text">$ sudo nano /etc/ssh/sshd_config
+</code></pre>
+<p>修改部分：</p>
+<pre class="line-numbers"><code class="language-plain_text"># 修改端口
+Port 83401
+
+# 超过 10 分钟不输入密码/密钥自动断开
+LoginGraceTime 10m
+
+# 禁止 root 用户直接登录
+PermitRootLogin no
+
+# 禁止空密码登录
+PermitEmptyPasswords no
+
+# 保持 SSH 会话连接-服务器每 600 秒发一次心跳包
+ClientAliveInterval 600
+
+# 10分钟后自动超时退出
+ClientAliveCountMax 0
+
+# 禁止 DNS 反向解析
+UseDNS no
+</code></pre>
+<p>检查 SSH 配置</p>
+<pre class="line-numbers"><code class="language-plain_text">$ sudo sshd -t
+</code></pre>
+<p>重启ssh服务：</p>
+<pre class="line-numbers"><code class="language-plain_text">$ sudo systemctl restart sshd
+</code></pre>
+<h3><a id="%E9%85%8D%E7%BD%AE%E9%98%B2%E7%81%AB%E5%A2%99ufw" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>配置防火墙UFW</h3>
+<pre class="line-numbers"><code class="language-plain_text"># 安装和启用 UFW
+$ sudo apt install ufw
+$ sudo ufw enable
+
+# 基本规则
+$ sudo ufw default deny incoming
+$ sudo ufw default allow outgoing
+
+# 查看规则
+$ sudo ufw status numbered
+
+# 查看状态
+$ sudo ufw status verbose
+
+# 启用 UFW 日志
+$ sudo ufw logging on
+
+# 设置日志级别
+$ sudo ufw logging medium
+
+# 查看防火墙日志
+$ sudo tail -f /var/log/ufw.log
+</code></pre>
+<h3><a id="%E8%87%AA%E5%8A%A8%E5%AE%89%E5%85%A8%E6%9B%B4%E6%96%B0%EF%BC%88%E5%8F%AF%E9%80%89%EF%BC%89" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>自动安全更新（可选）</h3>
+<pre class="line-numbers"><code class="language-plain_text">$ sudo apt install unattended-upgrades
+$ sudo dpkg-reconfigure -plow unattended-upgrades
+</code></pre>
+<p>检查并修改文件<code>/etc/apt/apt.conf.d/50unattended-upgrades</code>：</p>
+<pre class="line-numbers"><code class="language-plain_text">Unattended-Upgrade::Origins-Pattern {
+	// The Recommended Updates are software changes, but not updates that will affect the security of your system. They tend to fix bugs and annoying problems.
+        &quot;origin=Debian,codename=${distro_codename}-updates&quot;;
+	// The proposed updates are updates which are waiting to be moved into the recommended updates queue after some testing. They may never reach recommended or they may be replaced with a more recent update.
+        //&quot;origin=Debian,codename=${distro_codename}-proposed-updates&quot;;
+        &quot;origin=Debian,codename=${distro_codename},label=Debian&quot;;
+        &quot;origin=Debian,codename=${distro_codename},label=Debian-Security&quot;;
+        &quot;origin=Debian,codename=${distro_codename}-security,label=Debian-Security&quot;;
+};
+
+Unattended-Upgrade::Automatic-Reboot &quot;true&quot;;
+Unattended-Upgrade::Automatic-Reboot-Time &quot;02:00&quot;;
+</code></pre>
+<p>同时检查修改文件<code>/etc/apt/apt.conf.d/20auto-upgrades</code>：</p>
+<pre class="line-numbers"><code class="language-plain_text">APT::Periodic::Update-Package-Lists &quot;1&quot;;
+APT::Periodic::Unattended-Upgrade &quot;1&quot;;
+APT::Periodic::AutocleanInterval &quot;7&quot;;
+</code></pre>
+<p>重启服务：</p>
+<pre class="line-numbers"><code class="language-plain_text">$ sudo systemctl restart unattended-upgrades
+</code></pre>
+<p>测试配置：</p>
+<pre class="line-numbers"><code class="language-plain_text">$ sudo unattended-upgrades --dry-run --debug
+</code></pre>
+<p>如果没有报错就代表配置完成。</p>
+<h2><a id="%E5%AE%89%E8%A3%85%E8%BD%AF%E4%BB%B6" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>安装软件</h2>
+<h3><a id="%E5%AE%89%E8%A3%85%E7%BC%96%E8%AF%91%E5%B7%A5%E5%85%B7" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>安装编译工具</h3>
+<pre class="line-numbers"><code class="language-plain_text">$ sudo apt install curl wget vim htop tree unzip
+$ sudo apt install build-essential
+$ sudo apt install net-tools
+</code></pre>
+<h3><a id="%E5%AE%89%E8%A3%85%E5%AD%97%E4%BD%93" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>安装字体</h3>
+<pre class="line-numbers"><code class="language-plain_text">$ sudo apt install fonts-jetbrains-mono fonts-firacode fonts-noto-cjk fonts-wqy-zenhei fonts-noto 
+</code></pre>
+<p>查看已安装字体</p>
+<pre class="line-numbers"><code class="language-plain_text">$ fc-list | grep -i chinese
+</code></pre>
+<h3><a id="%E5%AE%89%E8%A3%85%E6%B5%81%E8%A1%8C%E4%B8%BB%E9%A2%98" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>安装流行主题</h3>
+<pre class="line-numbers"><code class="language-plain_text">$ sudo apt install arc-theme
+$ sudo apt install papirus-icon-theme
+</code></pre>
+<h3><a id="%E5%AE%89%E8%A3%85librewolf%E6%B5%8F%E8%A7%88%E5%99%A8" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>安装 Librewolf 浏览器</h3>
+<pre class="line-numbers"><code class="language-plain_text">$ sudo apt update &amp;&amp; sudo apt install extrepo -y
+$ sudo extrepo enable librewolf &amp;&amp; sudo extrepo update librewolf
+$ sudo apt update &amp;&amp; sudo apt install librewolf -y
+</code></pre>
+<h3><a id="%E5%AE%89%E8%A3%85sublime-text" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>安装 Sublime Text</h3>
+<p><a href="https://www.sublimetext.com/docs/linux_repositories.html#apt">https://www.sublimetext.com/docs/linux_repositories.html#apt</a></p>
+<pre class="line-numbers"><code class="language-plain_text">$ wget -qO - https://download.sublimetext.com/sublimehq-pub.gpg | sudo tee /etc/apt/keyrings/sublimehq-pub.asc &gt; /dev/null
+$ echo -e 'Types: deb\nURIs: https://download.sublimetext.com/\nSuites: apt/stable/\nSigned-By: /etc/apt/keyrings/sublimehq-pub.asc' | sudo tee /etc/apt/sources.list.d/sublime-text.sources
+
+$ sudo apt update
+$ sudo apt install sublime-text
+</code></pre>
+<p>Sublime Text 配置</p>
+<pre class="line-numbers"><code class="language-plain_text">// Preferences → Settings
+{
+    &quot;font_face&quot;: &quot;JetBrains Mono&quot;,
+    &quot;font_size&quot;: 12,
+    &quot;tab_size&quot;: 4,
+    &quot;translate_tabs_to_spaces&quot;: true,
+    &quot;word_wrap&quot;: true,
+    &quot;show_line_endings&quot;: true,
+    &quot;auto_complete_commit_on_tab&quot;: true,
+    &quot;save_on_focus_lost&quot;: true,
+    &quot;theme&quot;: &quot;Adaptive.sublime-theme&quot;,
+    &quot;color_scheme&quot;: &quot;Monokai.sublime-color-scheme&quot;
+}
+</code></pre>
+<p>Package Control 安装</p>
+<pre class="line-numbers"><code class="language-plain_text"># 通过命令面板 (Ctrl+Shift+P) 安装 Package Control
+# 或手动安装
+import urllib.request,os,hashlib; h = 'df21e130d211cfc94d9b0905775a7c0f' + '1e3d39e33b79698005270310898eea76'; pf = 'Package Control.sublime-package'; ipp = sublime.installed_packages_path(); urllib.request.install_opener( urllib.request.build_opener( urllib.request.ProxyHandler()) ); by = urllib.request.urlopen( 'http://packagecontrol.io/' + pf.replace(' ', '%20')).read(); dh = hashlib.sha256(by).hexdigest(); print('Error validating download (got %s instead of %s), please try manual install' % (dh, h)) if dh != h else open(os.path.join( ipp, pf), 'wb' ).write(by)
+</code></pre>
+<h3><a id="%E4%B8%AD%E6%96%87%E8%BE%93%E5%85%A5%E6%B3%95" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>中文输入法</h3>
+<pre class="line-numbers"><code class="language-plain_text">$ sudo apt install fcitx5 fcitx5-chinese-addons
+</code></pre>
+<h3><a id="%E5%AE%89%E8%A3%85smartdns" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>安装 SmartDNS</h3>
+<p>参考 <a href="Debian-configure-DNS-over-HTTPS-by-smartdns.html">Debian 使用 SmartDNS 配置 DNS-over-HTTPS</a></p>
+<h3><a id="%E5%AE%89%E8%A3%85zerotier" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>安装Zerotier</h3>
+<pre class="line-numbers"><code class="language-plain_text">$ curl -s https://install.zerotier.com | sudo bash
+</code></pre>
+<p>加入网络</p>
+<pre class="line-numbers"><code class="language-plain_text">$ sudo zerotier-cli join ################
+</code></pre>
+<h2><a id="%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>参考资料</h2>
+<ul>
+<li>Downloads Zerotier <a href="https://www.zerotier.com/download/">https://www.zerotier.com/download/</a></li>
+<li>MirrorZ <a href="https://help.mirrors.cernet.edu.cn/debian/">https://help.mirrors.cernet.edu.cn/debian/</a></li>
+</ul>
+
+]]></content>
+  </entry>
   
   <entry>
     <title type="html"><![CDATA[macOS配置万象拼音及大模型]]></title>
@@ -109,6 +347,88 @@ installation_id: &quot;your_custom_id&quot;
   </entry>
   
   <entry>
+    <title type="html"><![CDATA[Docker 安装 Miniflux RSS 阅读器]]></title>
+    <link href="https://smartdigg.github.io/Docker-install-miniflux-rss.html"/>
+    <updated>2026-12-04T20:01:06+08:00</updated>
+    <id>https://smartdigg.github.io/Docker-install-miniflux-rss.html</id>
+    <content type="html"><![CDATA[
+<div class="mweb_toc"><ul>
+<li><a href="#docker-compose%E5%AE%89%E8%A3%85">Docker-compose 安装</a></li>
+<li><a href="#cloudflare-tunnel%E9%85%8D%E7%BD%AE">Cloudflare Tunnel 配置</a></li>
+<li><a href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99">参考资料</a></li>
+</ul>
+</div>
+<h2><a id="docker-compose%E5%AE%89%E8%A3%85" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>Docker-compose 安装</h2>
+<pre class="line-numbers"><code class="language-plain_text">$ mkdir -p /docker/miniflux
+$ cd /docker/miniflux
+</code></pre>
+<p>创建<code>docker-compose.yml</code></p>
+<pre class="line-numbers"><code class="language-plain_text">services:
+  miniflux:
+    image: miniflux/miniflux:latest
+    container_name: miniflux
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - &quot;127.0.0.1:8087:8080&quot;   # 仅允许 VPS 本机访问，不直接暴露公网
+    environment:
+      DATABASE_URL: &quot;postgres://miniflux:${POSTGRES_PASSWORD}@db:5432/miniflux?sslmode=disable&quot;
+      RUN_MIGRATIONS: &quot;1&quot;
+
+      CREATE_ADMIN: &quot;1&quot;
+      ADMIN_USERNAME: &quot;${ADMIN_USERNAME}&quot;
+      ADMIN_PASSWORD: &quot;${ADMIN_PASSWORD}&quot;
+      
+      BASE_URL: &quot;${BASE_URL}&quot;   # 改成你的 Cloudflare Tunnel 域名
+      
+      TZ: &quot;${TZ:-Europe/Paris}&quot;
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    container_name: miniflux-db
+    environment:
+      POSTGRES_USER: miniflux
+      POSTGRES_PASSWORD: &quot;${POSTGRES_PASSWORD}&quot;
+      POSTGRES_DB: miniflux
+      TZ: &quot;${TZ:-Europe/Paris}&quot;
+    volumes:
+      - miniflux-db:/var/lib/postgresql/data
+    healthcheck:
+      test: [&quot;CMD-SHELL&quot;, &quot;pg_isready -U miniflux -d miniflux&quot;]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  miniflux-db:
+</code></pre>
+<p>在与<code>docker-compose.yml</code> 同目录下创建<code>.env</code>文件，并修改相应值：</p>
+<pre class="line-numbers"><code class="language-plain_text">POSTGRES_PASSWORD=请设置数据库密码
+ADMIN_USERNAME=请设置管理员用户名
+ADMIN_PASSWORD=请设置管理员密码
+BASE_URL=https://rss.example.com
+TZ=Europe/Paris
+</code></pre>
+<h2><a id="cloudflare-tunnel%E9%85%8D%E7%BD%AE" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>Cloudflare Tunnel 配置</h2>
+<p>在 Zero Trust → Networks → Tunnels → 你的 Tunnel → Public Hostnames 中添加：</p>
+<pre class="line-numbers"><code class="language-plain_text">Subdomain: rss
+Domain: example.com
+Type: HTTP
+URL: 127.0.0.1:8087
+</code></pre>
+<h2><a id="%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>参考资料</h2>
+<ul>
+<li><a href="https://miniflux.app/docs/docker.html">Miniflux 官网</a></li>
+<li><a href="https://blog.kelu.org/tech/2026/02/09/miniflux-deployment-rss-subscription.html">Miniflux 私有 RSS 阅读器部署与订阅管理</a></li>
+</ul>
+
+]]></content>
+  </entry>
+  
+  <entry>
     <title type="html"><![CDATA[VPS 配置 Cloudflared Tunnel]]></title>
     <link href="https://smartdigg.github.io/configure-cloudflared-tunnel-on-VPS.html"/>
     <updated>2026-03-14T12:17:04+08:00</updated>
@@ -117,6 +437,8 @@ installation_id: &quot;your_custom_id&quot;
 <div class="mweb_toc"><ul>
 <li><a href="#%E9%85%8D%E7%BD%AEcloudflared">配置 Cloudflared</a></li>
 <li><a href="#%E5%88%9B%E5%BB%BAtunnel">创建 Tunnel</a></li>
+<li><a href="#%E6%95%85%E9%9A%9C%E6%A3%80%E6%B5%8B">故障检测</a></li>
+<li><a href="#%E5%8D%B8%E8%BD%BDcloudflared">卸载 cloudflared</a></li>
 <li><a href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99">参考资料</a></li>
 </ul>
 </div>
@@ -149,6 +471,19 @@ $ sudo apt-get update &amp;&amp; sudo apt-get install cloudflared
 <li>Service：<code>http://127.0.0.1:PORT</code></li>
 </ul>
 <p>保存后，访问：<code>https://app.example.com</code>，就会转发到你的本机服务。</p>
+<h2><a id="%E6%95%85%E9%9A%9C%E6%A3%80%E6%B5%8B" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>故障检测</h2>
+<pre class="line-numbers"><code class="language-plain_text">$ sudo journalctl -u cloudflared -f
+</code></pre>
+<p>如果看到类似错误：</p>
+<pre class="line-numbers"><code class="language-plain_text">2025-11-11T11:11:11Z ERR failed to connect to upstream: dial tcp 127.0.0.1:8080: connect: connection refused
+</code></pre>
+<p>则需检查相应端口：</p>
+<pre class="line-numbers"><code class="language-plain_text">$ sudo netstat -tulpn | grep :8080
+</code></pre>
+<h2><a id="%E5%8D%B8%E8%BD%BDcloudflared" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>卸载 cloudflared</h2>
+<pre class="line-numbers"><code class="language-plain_text">$ sudo cloudflared service uninstall
+$ sudo dpkg --remove cloudflared
+</code></pre>
 <h2><a id="%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>参考资料</h2>
 <ul>
 <li>Cloudflare Package Repository <a href="https://pkg.cloudflare.com/index.html">https://pkg.cloudflare.com/index.html</a></li>
@@ -326,7 +661,7 @@ $ ./gogs web
 <p>本文类似 <a href="simplified-version-of-DNS-over-HTTPS-for-macOS-by-SmartDNS.html">macOS 配置 DNS-over-HTTPS SmartDNS 简化版</a>，配置适用于 Debian 系 Linux 发行版，Ubuntu 系统存在 53 端口占用问题。</p>
 <h2><a id="smartdns%E5%AE%89%E8%A3%85%E5%8F%8A%E9%85%8D%E7%BD%AE" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>SmartDNS 安装及配置</h2>
 <p>安装 SmartDNS：</p>
-<pre class="line-numbers"><code class="language-plain_text">sudo apt-get install smartdns
+<pre class="line-numbers"><code class="language-plain_text">sudo apt install smartdns
 </code></pre>
 <p>配置文件位于<code>/etc/smartdns/</code>目录。</p>
 <p>SmartDNS 配置文件 <code>/etc/smartdns/smartdns.conf</code> 样例：</p>
@@ -913,6 +1248,7 @@ address /domain-set:blacklist/#
 <div class="mweb_toc"><ul>
 <li><a href="#%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85freshrss">快速安装 FreshRSS</a></li>
 <li><a href="#docker-compose%E5%AE%89%E8%A3%85">Docker-compose 安装</a></li>
+<li><a href="#cloudflare-tunnel%E9%85%8D%E7%BD%AE">Cloudflare Tunnel 配置</a></li>
 <li><a href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99">参考资料</a></li>
 </ul>
 </div>
@@ -931,18 +1267,14 @@ address /domain-set:blacklist/#
 $ cd /docker/freshrss
 </code></pre>
 <p>创建 <code>docker-compose.yml</code>：</p>
-<pre class="line-numbers"><code class="language-plain_text">volumes:
-  data:
-  extensions:
-
-services:
+<pre class="line-numbers"><code class="language-plain_text">services:
   freshrss:
     image: freshrss/freshrss:latest
     container_name: freshrss
     hostname: freshrss
     restart: unless-stopped
     ports:
-      - 8081:80 #映射端口号，8081可自定义
+      - 127.0.0.1:8081:80 
     logging:
       options:
         max-size: 10m
@@ -952,6 +1284,10 @@ services:
     environment:
       TZ: Europe/Paris
       CRON_MIN: '1,31'
+
+volumes:
+  data:
+  extensions:
 </code></pre>
 <p>启动容器：</p>
 <pre class="line-numbers"><code class="language-plain_text"># docker compose up -d
@@ -959,7 +1295,14 @@ services:
 <p>检查容器状态，正常运行则搭建成功：</p>
 <pre class="line-numbers"><code class="language-plain_text"># docker ps
 </code></pre>
-<p>浏览器访问：<code>域名/id:8081</code></p>
+<p>浏览器访问：<code>域名/id:8081</code>。</p>
+<h2><a id="cloudflare-tunnel%E9%85%8D%E7%BD%AE" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>Cloudflare Tunnel 配置</h2>
+<p>在 Zero Trust → Networks → Tunnels → 你的 Tunnel → Public Hostnames 中添加：</p>
+<pre class="line-numbers"><code class="language-plain_text">Subdomain: rss
+Domain: example.com
+Type: HTTP
+URL: 127.0.0.1:8081
+</code></pre>
 <h2><a id="%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>参考资料</h2>
 <ul>
 <li><a href="https://freshrss.org">FreshRSS 官网</a></li>
@@ -2552,223 +2895,6 @@ nineseconds/mtg:2
 <ul>
 <li><a href="https://github.com/9seconds/mtg">https://github.com/9seconds/mtg</a></li>
 <li><a href="https://www.jkg.tw/p3526/">https://www.jkg.tw/p3526/</a></li>
-</ul>
-
-]]></content>
-  </entry>
-  
-  <entry>
-    <title type="html"><![CDATA[LibreWolf  浏览器配置]]></title>
-    <link href="https://smartdigg.github.io/librewolf-browser-configuration.html"/>
-    <updated>2024-11-10T23:42:15+08:00</updated>
-    <id>https://smartdigg.github.io/librewolf-browser-configuration.html</id>
-    <content type="html"><![CDATA[
-<div class="mweb_toc"><ul>
-<li><a href="#librewolf%E6%B5%8F%E8%A7%88%E5%99%A8%E5%AE%89%E8%A3%85">LibreWolf 浏览器安装</a></li>
-<li><a href="#librewolf%E6%B5%8F%E8%A7%88%E5%99%A8%E8%AE%BE%E7%BD%AE">LibreWolf 浏览器设置</a></li>
-<li><a href="#librewolf%E6%B5%8F%E8%A7%88%E5%99%A8%E7%AE%A1%E7%90%86">LibreWolf 浏览器管理</a>
-<ul>
-<li><a href="#%E5%AE%89%E8%A3%85%E6%89%A9%E5%B1%95">安装扩展</a></li>
-<li><a href="#%E6%9B%B4%E6%96%B0librewolf">更新 LibreWolf</a></li>
-<li><a href="#%E6%B7%BB%E5%8A%A0%E6%90%9C%E7%B4%A2%E5%BC%95%E6%93%8E">添加搜索引擎</a></li>
-<li><a href="#%E5%85%B6%E4%BB%96%E9%97%AE%E9%A2%98">其他问题</a></li>
-</ul>
-</li>
-<li><a href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99">参考资料</a></li>
-</ul>
-</div>
-<p>之前介绍过<a href="brave-browser-security-enhanced.html">Brave浏览器安全配置</a>，鉴于 Google 公司在 Chromium 项目中经常作妖，用户可以考虑使用 LibreWolf 浏览器。LibreWolf 浏览器是一款基于 Firefox 的浏览器，安全性与隐私性不弱于 Brave 浏览器。可参考<a href="https://privacytests.org/">privacytests.org</a>浏览器测评。</p>
-<h2><a id="librewolf%E6%B5%8F%E8%A7%88%E5%99%A8%E5%AE%89%E8%A3%85" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>LibreWolf 浏览器安装</h2>
-<pre class="line-numbers"><code class="language-plain_text">$ brew install --cask librewolf
-</code></pre>
-<p>由于 LibreWolf 浏览器开发者没有购买开发者证书，因此使用前需要在终端授权。</p>
-<pre class="line-numbers"><code class="language-plain_text">$ xattr -cr /Applications/LibreWolf.app 
-</code></pre>
-<p>也可以一步到位安装：</p>
-<pre class="line-numbers"><code class="language-plain_text">brew install librewolf --no-quarantine
-</code></pre>
-<h2><a id="librewolf%E6%B5%8F%E8%A7%88%E5%99%A8%E8%AE%BE%E7%BD%AE" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>LibreWolf 浏览器设置</h2>
-<p>LibreWolf 浏览器基本上与 Firefox 一致，唯独在设置中增加 LibreWolf 选项。</p>
-<p><img src="media/17312533358317/Librewolf-setting.webp" alt="Librewolf-setting" /></p>
-<p>LibreWolf 浏览器可以通过<code>about:config</code>来配置，另外也能通过修改配置文件<code>librewolf.overrides.cfg</code>来覆盖配置内容。</p>
-<p><code>librewolf.overrides.cfg</code>配置文件默认不存在，如需使用需要手动创建：</p>
-<pre class="line-numbers"><code class="language-plain_text">$ mkdir $HOME/.librewolf 
-$ touch $HOME/.librewolf/librewolf.overrides.cfg
-</code></pre>
-<p>大致内容，按需修改：</p>
-<pre class="line-numbers"><code class="language-plain_text">//Enable letterboxing
-defaultPref(&quot;privacy.resistFingerprinting.letterboxing&quot;, true); 
-
-//Limit cross-origin referers
-defaultPref(&quot;network.http.referer.XOriginPolicy&quot;, 2);
-
-//disable WebGL
-defaultPref(&quot;webgl.disabled&quot;, true);
-</code></pre>
-<p>一些实用的设置：<br />
-<code>about:config</code></p>
-<pre class="line-numbers"><code class="language-plain_text"># Search open in a new tab
-browser.search.openintab = true
-browser.urlbar.openintab = false
-
-# Disable hourglass on tab
-ui.prefersReducedMotion=0
-
-# Cookie isolation
-privacy.firstparty.isolate = true        
-    
-# Disable geolocation
-geo.enabled = false          
-                
-# Disables fingerprintable graphics API
-webgl.disabled = true          
-             
-# Disable WebRTC
-media.peerconnection.enabled = false
-
-# Disable HTTPS trim
-browser.urlbar.trimURLs = false
-</code></pre>
-<h2><a id="librewolf%E6%B5%8F%E8%A7%88%E5%99%A8%E7%AE%A1%E7%90%86" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>LibreWolf 浏览器管理</h2>
-<h3><a id="%E5%AE%89%E8%A3%85%E6%89%A9%E5%B1%95" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>安装扩展</h3>
-<p>官方建议尽可能少安装扩展，因为额外的扩展可能增加你的攻击面。</p>
-<ul>
-<li>uBlockOrigin <a href="https://github.com/gorhill/uBlock">https://github.com/gorhill/uBlock</a>；</li>
-<li>Canvas Blocker <a href="https://addons.mozilla.org/en-US/firefox/addon/canvasblocker/">https://addons.mozilla.org/en-US/firefox/addon/canvasblocker</a>；<br />
-其他拓展可参考<a href="network-security-manual.html">网络安全手册</a>。</li>
-</ul>
-<h3><a id="%E6%9B%B4%E6%96%B0librewolf" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>更新 LibreWolf</h3>
-<pre class="line-numbers"><code class="language-plain_text">brew update &amp;&amp; brew upgrade
-</code></pre>
-<h3><a id="%E6%B7%BB%E5%8A%A0%E6%90%9C%E7%B4%A2%E5%BC%95%E6%93%8E" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>添加搜索引擎</h3>
-<p>LibreWolf 添加搜索引擎方式与 Firefox 相同：点击搜索框中的绿色加号，按指引操作即可。如果工具栏没有搜索框，可以右键点击工具栏，选择自定义工具栏，再将搜索栏拖放到需要的位置。</p>
-<p><img src="media/17312533358317/x001.webp" alt="x001" /></p>
-<p>部分搜索引擎不会弹出绿色加号，例如 Bing <a href="https://www2.bing.com">https://www2.bing.com</a>，可以进入设置手动添加。</p>
-<p><img src="media/17312533358317/x003.webp" alt="x003" /></p>
-<h3><a id="%E5%85%B6%E4%BB%96%E9%97%AE%E9%A2%98" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>其他问题</h3>
-<ul>
-<li>&quot;SSL_ERROR_UNSAFE_NEGOTIATION&quot;：修改<code>security.ssl.require_safe_negotiation</code> 为<code>false</code>；</li>
-<li>&quot;SEC_ERROR_OCSP_SERVER_ERROR&quot;：在设置LibreWolf首选项中取消勾选<code>Enforce OCSP hard-fail</code>。</li>
-</ul>
-<h2><a id="%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>参考资料</h2>
-<ul>
-<li>Privacy-settings <a href="https://github.com/StellarSand/privacy-settings">https://github.com/StellarSand/privacy-settings</a></li>
-<li>Webbrowsers hiding HTTPS is bad <a href="https://kcode.de/blog/2025/2025-06-29_browser-hiding-https-is-bad/">https://kcode.de/blog/2025/2025-06-29_browser-hiding-https-is-bad</a></li>
-<li>LibreWolf浏览器官网 <a href="https://librewolf.net/">https://librewolf.net</a></li>
-<li>干净简洁的浏览器，LibreWolf软件体验  <a href="https://post.smzdm.com/p/ag5d8e9w/">https://post.smzdm.com/p/ag5d8e9w</a></li>
-<li>纠结了很久 Chrome 和 Arc，最终选择了 Librewolf <a href="https://sspai.com/post/85096">https://sspai.com/post/85096</a></li>
-</ul>
-
-]]></content>
-  </entry>
-  
-  <entry>
-    <title type="html"><![CDATA[macOS 配置 Homebrew]]></title>
-    <link href="https://smartdigg.github.io/macos-configure-homebrew.html"/>
-    <updated>2024-10-23T13:25:03+08:00</updated>
-    <id>https://smartdigg.github.io/macos-configure-homebrew.html</id>
-    <content type="html"><![CDATA[
-<div class="mweb_toc"><ul>
-<li><a href="#%E9%87%8D%E6%96%B0%E5%AE%89%E8%A3%85commandlinetools">重新安装 CommandLineTools</a></li>
-<li><a href="#%E5%AE%89%E8%A3%85homebrew">安装 Homebrew</a></li>
-<li><a href="#homebrew%E4%BD%BF%E7%94%A8">Homebrew 使用</a></li>
-<li><a href="#%E6%81%A2%E5%A4%8Dhomebrew%E9%BB%98%E8%AE%A4%E6%BA%90">恢复 Homebrew 默认源</a></li>
-<li><a href="#%E5%88%A0%E9%99%A4homebrew">删除 Homebrew</a></li>
-<li><a href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99">参考资料</a></li>
-</ul>
-</div>
-<p>本篇适用于 macOS 重装或降级后使用 Homebrew，部分内容也适用于全新系统安装 Homebrew。</p>
-<p>macOS 重装或降级后，若使用 Time Machine 恢复，一般情况下 Homebrew 不能正常工作。这时就需重新配置 Homebrew。</p>
-<h2><a id="%E9%87%8D%E6%96%B0%E5%AE%89%E8%A3%85commandlinetools" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>重新安装 CommandLineTools</h2>
-<p>重置<code>CommandLineTools</code>：</p>
-<pre class="line-numbers"><code class="language-zsh">$ sudo xcode-select --reset
-</code></pre>
-<p>然后删除旧的<code>CommandLineTools</code>：</p>
-<pre class="line-numbers"><code class="language-zsh">$ sudo rm -rf /Library/Developer/CommandLineTools
-</code></pre>
-<p>全新安装<code>CommandLineTools</code>：</p>
-<pre class="line-numbers"><code class="language-zsh">$ sudo xcode-select --install
-</code></pre>
-<p>全新安装 Homebrew，仅需执行最后一步。</p>
-<h2><a id="%E5%AE%89%E8%A3%85homebrew" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>安装 Homebrew</h2>
-<p>以下设置适用于 Apple Silicon CPU 设备，即带 M 芯片，默认使用<code>zsh</code>。鉴于大陆 Github 使用困难，本篇使用清华软件源。</p>
-<ol>
-<li>设置 Homebrew 环境变量：</li>
-</ol>
-<pre class="line-numbers"><code class="language-zsh">$ export HOMEBREW_BREW_GIT_REMOTE=&quot;https://mirrors.tuna.tsinghua.edu.cn/git/homebrew/brew.git&quot;
-$ export HOMEBREW_CORE_GIT_REMOTE=&quot;https://mirrors.tuna.tsinghua.edu.cn/git/homebrew/homebrew-core.git&quot;
-$ export HOMEBREW_INSTALL_FROM_API=1
-</code></pre>
-<ol start="2">
-<li>配置 Homebrew Bottles 环境变量：</li>
-</ol>
-<pre class="line-numbers"><code class="language-zsh">$ echo 'export HOMEBREW_API_DOMAIN=&quot;https://mirrors.tuna.tsinghua.edu.cn/homebrew-bottles/api&quot;' &gt;&gt; ~/.zprofile
-$ echo 'export HOMEBREW_BOTTLE_DOMAIN=&quot;https://mirrors.tuna.tsinghua.edu.cn/homebrew-bottles&quot;' &gt;&gt; ~/.zprofile
-$ export HOMEBREW_API_DOMAIN=&quot;https://mirrors.tuna.tsinghua.edu.cn/homebrew-bottles/api&quot;
-$ export HOMEBREW_BOTTLE_DOMAIN=&quot;https://mirrors.tuna.tsinghua.edu.cn/homebrew-bottles&quot;
-</code></pre>
-<ol start="3">
-<li>（可选）配置 Homebrew PyPi 环境变量：</li>
-</ol>
-<pre class="line-numbers"><code class="language-zsh">$ export HOMEBREW_PIP_INDEX_URL=&quot;https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple&quot;
-</code></pre>
-<ol start="4">
-<li>安装 Homebrew：</li>
-</ol>
-<pre class="line-numbers"><code class="language-zsh">$ git clone --depth=1 https://mirrors.tuna.tsinghua.edu.cn/git/homebrew/install.git brew-install
-$ cd brew-install &amp;&amp; sudo ./install.sh
-$ rm -rf brew-install
-</code></pre>
-<ol start="5">
-<li>将<code>brew</code>程序的相关路径加入到环境变量中：</li>
-</ol>
-<pre class="line-numbers"><code class="language-zsh">$ test -r ~/.zprofile &amp;&amp; echo 'eval &quot;$(/opt/homebrew/bin/brew shellenv)&quot;' &gt;&gt; ~/.zprofile
-$ export HOMEBREW_NO_ANALYTICS=1
-</code></pre>
-<h2><a id="homebrew%E4%BD%BF%E7%94%A8" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>Homebrew 使用</h2>
-<p>安装软件，例如<a href="librewolf-browser-configuration.html">LibreWolf浏览器</a></p>
-<pre class="line-numbers"><code class="language-zsh">$ brew install --cask librewolf
-</code></pre>
-<p>升级软件包</p>
-<pre class="line-numbers"><code class="language-zsh">brew upgrade ***
-</code></pre>
-<p>卸载软件</p>
-<pre class="line-numbers"><code class="language-zsh">$ brew uninstall ***
-</code></pre>
-<p>更新 Homebrew 自身</p>
-<pre class="line-numbers"><code class="language-zsh">$ brew update 
-</code></pre>
-<p>更新所有 cask 软件</p>
-<pre class="line-numbers"><code class="language-zsh">$ brew upgrade --cask $(brew list --cask)
-</code></pre>
-<h2><a id="%E6%81%A2%E5%A4%8Dhomebrew%E9%BB%98%E8%AE%A4%E6%BA%90" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>恢复 Homebrew 默认源</h2>
-<p>参考清华帮助文档细节。</p>
-<pre class="line-numbers"><code class="language-zsh"># brew 程序本身，Homebrew / Linuxbrew 相同
-unset HOMEBREW_API_DOMAIN
-unset HOMEBREW_BREW_GIT_REMOTE
-git -C &quot;$(brew --repo)&quot; remote set-url origin https://github.com/Homebrew/brew
-
-# 以下针对 macOS 系统上的 Homebrew
-unset HOMEBREW_CORE_GIT_REMOTE
-BREW_TAPS=&quot;$(BREW_TAPS=&quot;$(brew tap 2&gt;/dev/null)&quot;; echo -n &quot;${BREW_TAPS//$'\n'/:}&quot;)&quot;
-for tap in core cask command-not-found; do
-    if [[ &quot;:${BREW_TAPS}:&quot; == *&quot;:homebrew/${tap}:&quot;* ]]; then  # 只复原已安装的 Tap
-        brew tap --custom-remote &quot;homebrew/${tap}&quot; &quot;https://github.com/Homebrew/homebrew-${tap}&quot;
-    fi
-done
-
-# 重新拉取远程
-brew update
-</code></pre>
-<p>同时检查<code>~/.zprofile</code>内容，删除带有<code>mirrors.tuna.tsinghua.edu.cn</code>的行。</p>
-<h2><a id="%E5%88%A0%E9%99%A4homebrew" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>删除 Homebrew</h2>
-<pre class="line-numbers"><code class="language-plain_text">$ /bin/bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/uninstall.sh)&quot;
-</code></pre>
-<h2><a id="%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>参考资料</h2>
-<ul>
-<li>Homebrew 官方安装文档 <a href="https://docs.brew.sh/Installation">https://docs.brew.sh/Installation</a></li>
-<li>Homebrew更换国内镜像源 <a href="https://www.cnblogs.com/Flat-White/p/19008881">https://www.cnblogs.com/Flat-White/p/19008881</a></li>
-<li>清华 Homebrew 软件仓库配置 <a href="https://mirrors.tuna.tsinghua.edu.cn/help/homebrew/">https://mirrors.tuna.tsinghua.edu.cn/help/homebrew/</a></li>
 </ul>
 
 ]]></content>

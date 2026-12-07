@@ -113,6 +113,8 @@
                     <div class="mweb_toc"><ul>
 <li><a href="#%E9%85%8D%E7%BD%AEcloudflared">配置 Cloudflared</a></li>
 <li><a href="#%E5%88%9B%E5%BB%BAtunnel">创建 Tunnel</a></li>
+<li><a href="#%E6%95%85%E9%9A%9C%E6%A3%80%E6%B5%8B">故障检测</a></li>
+<li><a href="#%E5%8D%B8%E8%BD%BDcloudflared">卸载 cloudflared</a></li>
 <li><a href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99">参考资料</a></li>
 </ul>
 </div>
@@ -145,6 +147,19 @@ $ sudo apt-get update &amp;&amp; sudo apt-get install cloudflared
 <li>Service：<code>http://127.0.0.1:PORT</code></li>
 </ul>
 <p>保存后，访问：<code>https://app.example.com</code>，就会转发到你的本机服务。</p>
+<h2><a id="%E6%95%85%E9%9A%9C%E6%A3%80%E6%B5%8B" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>故障检测</h2>
+<pre class="line-numbers"><code class="language-plain_text">$ sudo journalctl -u cloudflared -f
+</code></pre>
+<p>如果看到类似错误：</p>
+<pre class="line-numbers"><code class="language-plain_text">2025-11-11T11:11:11Z ERR failed to connect to upstream: dial tcp 127.0.0.1:8080: connect: connection refused
+</code></pre>
+<p>则需检查相应端口：</p>
+<pre class="line-numbers"><code class="language-plain_text">$ sudo netstat -tulpn | grep :8080
+</code></pre>
+<h2><a id="%E5%8D%B8%E8%BD%BDcloudflared" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>卸载 cloudflared</h2>
+<pre class="line-numbers"><code class="language-plain_text">$ sudo cloudflared service uninstall
+$ sudo dpkg --remove cloudflared
+</code></pre>
 <h2><a id="%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>参考资料</h2>
 <ul>
 <li>Cloudflare Package Repository <a href="https://pkg.cloudflare.com/index.html">https://pkg.cloudflare.com/index.html</a></li>
@@ -174,7 +189,7 @@ $ sudo apt-get update &amp;&amp; sudo apt-get install cloudflared
     <footer class="footer">
         <div class="content has-text-centered">
           <p>
-              Copyright &copy; 2025
+              Copyright &copy; 2026
               Powered by <a target="_blank" href="https://www.mweb.im">MWeb</a>. 
           </p>
         </div>

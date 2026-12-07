@@ -143,23 +143,8 @@
 <h2><a id="librewolf%E6%B5%8F%E8%A7%88%E5%99%A8%E8%AE%BE%E7%BD%AE" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>LibreWolf 浏览器设置</h2>
 <p>LibreWolf 浏览器基本上与 Firefox 一致，唯独在设置中增加 LibreWolf 选项。</p>
 <p><img src="media/17312533358317/Librewolf-setting.webp" alt="Librewolf-setting" /></p>
-<p>LibreWolf 浏览器可以通过<code>about:config</code>来配置，另外也能通过修改配置文件<code>librewolf.overrides.cfg</code>来覆盖配置内容。</p>
-<p><code>librewolf.overrides.cfg</code>配置文件默认不存在，如需使用需要手动创建：</p>
-<pre class="line-numbers"><code class="language-plain_text">$ mkdir $HOME/.librewolf 
-$ touch $HOME/.librewolf/librewolf.overrides.cfg
-</code></pre>
-<p>大致内容，按需修改：</p>
-<pre class="line-numbers"><code class="language-plain_text">//Enable letterboxing
-defaultPref(&quot;privacy.resistFingerprinting.letterboxing&quot;, true); 
-
-//Limit cross-origin referers
-defaultPref(&quot;network.http.referer.XOriginPolicy&quot;, 2);
-
-//disable WebGL
-defaultPref(&quot;webgl.disabled&quot;, true);
-</code></pre>
-<p>一些实用的设置：<br />
-<code>about:config</code></p>
+<p>LibreWolf 浏览器可以通过<code>about:config</code>来配置。</p>
+<p>一些实用的设置，打开<code>about:config</code>，相应修改：</p>
 <pre class="line-numbers"><code class="language-plain_text"># Search open in a new tab
 browser.search.openintab = true
 browser.urlbar.openintab = false
@@ -181,6 +166,32 @@ media.peerconnection.enabled = false
 
 # Disable HTTPS trim
 browser.urlbar.trimURLs = false
+</code></pre>
+<p>另外也能通过修改配置文件<code>librewolf.overrides.cfg</code>来覆盖配置内容。</p>
+<p><code>librewolf.overrides.cfg</code>配置文件默认不存在，如需使用需要手动创建：</p>
+<pre class="line-numbers"><code class="language-plain_text">$ mkdir $HOME/.librewolf 
+$ touch $HOME/.librewolf/librewolf.overrides.cfg
+</code></pre>
+<p>大致内容，按需修改：</p>
+<pre class="line-numbers"><code class="language-plain_text">//Search open in a new tab
+defaultPref(&quot;browser.search.openintab&quot;, true); 
+
+defaultPref(&quot;browser.urlbar.openintab&quot;, false); 
+
+//Disable hourglass on tab
+defaultPref(&quot;ui.prefersReducedMotion&quot;, 0); 
+
+//Cookie isolation
+defaultPref(&quot;privacy.firstparty.isolate&quot;, true); 
+
+//Disable geolocation
+defaultPref(&quot;geo.enabled&quot;, false); 
+
+//Disable WebRTC
+defaultPref(&quot;media.peerconnection.enabled&quot;, false); 
+
+//Disable HTTPS trim
+defaultPref(&quot;browser.urlbar.trimURLs&quot;, false); 
 </code></pre>
 <h2><a id="librewolf%E6%B5%8F%E8%A7%88%E5%99%A8%E7%AE%A1%E7%90%86" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>LibreWolf 浏览器管理</h2>
 <h3><a id="%E5%AE%89%E8%A3%85%E6%89%A9%E5%B1%95" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>安装扩展</h3>
@@ -232,7 +243,7 @@ browser.urlbar.trimURLs = false
     <footer class="footer">
         <div class="content has-text-centered">
           <p>
-              Copyright &copy; 2025
+              Copyright &copy; 2026
               Powered by <a target="_blank" href="https://www.mweb.im">MWeb</a>. 
           </p>
         </div>

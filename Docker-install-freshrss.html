@@ -113,6 +113,7 @@
                     <div class="mweb_toc"><ul>
 <li><a href="#%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85freshrss">快速安装 FreshRSS</a></li>
 <li><a href="#docker-compose%E5%AE%89%E8%A3%85">Docker-compose 安装</a></li>
+<li><a href="#cloudflare-tunnel%E9%85%8D%E7%BD%AE">Cloudflare Tunnel 配置</a></li>
 <li><a href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99">参考资料</a></li>
 </ul>
 </div>
@@ -131,18 +132,14 @@
 $ cd /docker/freshrss
 </code></pre>
 <p>创建 <code>docker-compose.yml</code>：</p>
-<pre class="line-numbers"><code class="language-plain_text">volumes:
-  data:
-  extensions:
-
-services:
+<pre class="line-numbers"><code class="language-plain_text">services:
   freshrss:
     image: freshrss/freshrss:latest
     container_name: freshrss
     hostname: freshrss
     restart: unless-stopped
     ports:
-      - 8081:80 #映射端口号，8081可自定义
+      - 127.0.0.1:8081:80 
     logging:
       options:
         max-size: 10m
@@ -152,6 +149,10 @@ services:
     environment:
       TZ: Europe/Paris
       CRON_MIN: '1,31'
+
+volumes:
+  data:
+  extensions:
 </code></pre>
 <p>启动容器：</p>
 <pre class="line-numbers"><code class="language-plain_text"># docker compose up -d
@@ -159,7 +160,14 @@ services:
 <p>检查容器状态，正常运行则搭建成功：</p>
 <pre class="line-numbers"><code class="language-plain_text"># docker ps
 </code></pre>
-<p>浏览器访问：<code>域名/id:8081</code></p>
+<p>浏览器访问：<code>域名/id:8081</code>。</p>
+<h2><a id="cloudflare-tunnel%E9%85%8D%E7%BD%AE" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>Cloudflare Tunnel 配置</h2>
+<p>在 Zero Trust → Networks → Tunnels → 你的 Tunnel → Public Hostnames 中添加：</p>
+<pre class="line-numbers"><code class="language-plain_text">Subdomain: rss
+Domain: example.com
+Type: HTTP
+URL: 127.0.0.1:8081
+</code></pre>
 <h2><a id="%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99" class="anchor" aria-hidden="true"><span class="octicon octicon-link"></span></a>参考资料</h2>
 <ul>
 <li><a href="https://freshrss.org">FreshRSS 官网</a></li>
@@ -186,7 +194,7 @@ services:
     <footer class="footer">
         <div class="content has-text-centered">
           <p>
-              Copyright &copy; 2025
+              Copyright &copy; 2026
               Powered by <a target="_blank" href="https://www.mweb.im">MWeb</a>. 
           </p>
         </div>
